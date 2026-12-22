@@ -1,4 +1,11 @@
-main{min-height:100svh;display:grid;place-items:center;align-content:center;gap:12px;padding:18px;background:radial-gradient(ellipse at center,#132642,#090f17 72%,#0e0f11);overflow:clip}
-h1{font-size:18px}h1 span,p{font-size:14px;color:#c1cee1;font-weight:400}
-.atlas .home-field{width:min(91vw,80svh);margin:0}
-.atlas canvas{touch-action:none}
+.atlas main{min-height:100svh;position:relative}
+.atlas h1,.atlas p{position:absolute;left:5%;z-index:1}
+.atlas h1{top:36px;font-size:20px}
+.atlas h1 span,.atlas p{font-size:14px;color:#c1cee1;font-weight:400}
+.atlas p{bottom:32px}
+.atlas .home-field{max-width:2000px;margin:auto}
+@media(max-width:920px){
+  .atlas main{padding-top:96px}
+  .atlas h1{top:20px}
+  .atlas p{top:58px;bottom:auto;font-size:13px}
+}
