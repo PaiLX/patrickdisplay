@@ -1,0 +1,209 @@
+<!doctype html><html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A-03 矿洞感知与建图 · 苗成森作品集</title>
+<meta name="description" content="弱光、粉尘、标注稀缺——机器人怎么先看得见，再认得出？">
+<meta property="og:title" content="A-03 矿洞感知与建图 · 苗成森作品集">
+<meta property="og:description" content="弱光、粉尘、标注稀缺——机器人怎么先看得见，再认得出？">
+<meta property="og:type" content="article">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23101010'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%23F2F2F2'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/css/site.css">
+<link rel="stylesheet" href="../assets/css/mine.css">
+</head><body>
+<div class="curtain"><span>苗成森 — 产品作品集</span><i></i></div>
+<header class="top">
+  <a class="brand" href="../index.html"><b>苗成森</b><small>产品经理</small></a>
+  <nav class="pill" data-pill>
+    <span class="pill-ind"></span>
+    <a href="../index.html">作品</a>
+    <a href="../ai.html">AI 应用</a>
+    <a href="../robotics.html">机器人 · 硬件</a>
+  </nav>
+  <div class="top-r">
+    <a href="../assets/docs/苗成森-产品经理-硬件集成.pdf" target="_blank" rel="noopener">简历 PDF <i>↗</i></a>
+    <a href="mailto:MCS982722766@163.com">邮箱 <i>↗</i></a>
+  </div>
+</header>
+<main>
+<article class="case">
+  <div class="wrap">
+    <a class="back" href="../index.html#work"><i>←</i> 全部作品</a>
+    <h1 class="case-h">弱光、粉尘、标注稀缺，<br>机器人怎么先看得见，<span>再认得出？</span></h1>
+    <p class="case-year">先进机器人实验室 / 横向研究 <span>2026.11 — 2026.12</span></p>
+  </div>
+  <div class="wrap banner"><div class="reel lead" role="region" aria-roledescription="轮播" aria-label="项目概览">
+<div class="slide"><button class="shot" type="button" aria-label="放大查看 · SLAM 建图练习｜室内空间的彩色点云"><img src="../assets/media/mine/slam实现3.png" alt="SLAM 建图练习｜室内空间的彩色点云" width="1651" height="666" fetchpriority="high" decoding="async"></button><span class="legend">SLAM 建图练习｜室内空间的彩色点云</span></div>
+<div class="slide"><button class="shot" type="button" aria-label="放大查看 · 实验室建图｜从俯视角度查看空间结构"><img src="../assets/media/mine/slam建图1.png" alt="实验室建图｜从俯视角度查看空间结构" width="1466" height="800" loading="lazy" decoding="async"></button><span class="legend">实验室建图｜从俯视角度查看空间结构</span></div>
+<div class="slide"><button class="shot" type="button" aria-label="放大查看 · 病害识别实验｜拱形表面的分割结果"><img src="../assets/media/mine/落到选型：把技术结论翻成产品语言.png" alt="病害识别实验｜拱形表面的分割结果" width="1090" height="838" loading="lazy" decoding="async"></button><span class="legend">病害识别实验｜拱形表面的分割结果</span></div>
+</div></div>
+
+  <section class="sec"><div class="wrap">
+    <div class="ov-grid">
+      <div class="ov"><span class="over">My Role</span><p><b>研究助理 · 感知与方案</b></p></div>
+      <div class="ov"><span class="over">Timeline &amp; Status</span><p>2026.11 — 2026.12<br><b>实验室验证</b></p></div>
+      <div class="ov"><span class="over">Project</span><p>金矿矿洞病害识别（横向研究）<br>03 / 05</p></div>
+      <div class="ov"><span class="over">Overview</span><p>井下最先失效的往往不是算法，是采集条件。这个项目我做的事，是把「哪些是算法问题、哪些是设备问题」分开。</p></div>
+    </div>
+  </div></section>
+
+  <section class="sec"><div class="wrap">
+    <div class="sec-mark"><i></i></div>
+    <div class="sec-head"><span class="over">01 · Logic</span><h2>井下采集的数据，够不够用？</h2></div>
+    <div class="split"><div class="l"><div class="body"><p>巷道里没有 GPS，光线不足，粉尘与振动同时存在。点云因此稀疏、噪声大；而病害样本几乎没有人标注。有监督分割在这里缺的不是精度，是训练素材。</p><p>所以路线必须先从「低标注依赖」起步，再谈精度。设备选型的依据也不是参数表，而是「这套采集条件能不能喂出可用的数据」。</p></div></div>
+      <div class="r"><p class="pull">先承认<b>采集条件</b>，再谈<b>算法精度</b>。</p></div></div>
+  </div></section>
+
+  <section class="sec" id="steps"><div class="wrap">
+  <div class="sec-mark"><i></i></div>
+  <div class="sec-head"><span class="over">02 · Process</span>
+    <h2>我具体做了哪几步。</h2></div>
+  <div class="reel process" role="region" aria-roledescription="轮播" aria-label="项目步骤">
+<div class="slide"><div class="step" data-step="0">
+  <div class="sn">STEP 01</div>
+  <h3>定义边界：把病害、设备、算法写在同一张表上</h3>
+  <p>围绕裂隙、松动和剥落的识别需求，先区分可测的形态。细长线状区域可能是裂隙，局部鼓包或凹坑则要看表面偏移方向。仅凭外形无法判断围岩是否松动，需另行复核。</p>
+  <div class="out">产出：需求边界与验收口径</div></div><button class="shot" type="button" aria-label="放大查看 · 病害形态表｜用长宽比、表面偏移和曲率区分三类形态"><img src="../assets/media/mine/定义边界：把病害、设备、算法写在同一张表上.png" alt="病害形态表｜用长宽比、表面偏移和曲率区分三类形态" width="639" height="333" loading="lazy" decoding="async"></button><span class="legend">病害形态表｜用长宽比、表面偏移和曲率区分三类形态</span></div>
+<div class="slide"><div class="step" data-step="1">
+  <div class="sn">STEP 02</div>
+  <h3>数据先行：先让数据说得清</h3>
+  <p>多源点云清洗 → 切片 → 预处理，建立评估指标与消融对比框架。先把「数据长什么样、缺什么」讲清楚，再比较模型。</p>
+  <div class="out">产出：清洗与切片评估框架</div></div><button class="shot" type="button" aria-label="放大查看 · 点云切片｜检查拱形轮廓和局部缺失"><img src="../assets/media/mine/落到选型：把技术结论翻成产品语言2.png" alt="点云切片｜检查拱形轮廓和局部缺失" width="1058" height="816" loading="lazy" decoding="async"></button><span class="legend">点云切片｜检查拱形轮廓和局部缺失</span></div>
+<div class="slide"><div class="step" data-step="2">
+  <div class="sn">STEP 03</div>
+  <h3>路线对比：四条路线放在同一把尺子上</h3>
+  <p>复现 Point Transformer V3、Point Cloud Mamba、Point-MAE 等方案，比较无监督与自监督表征在弱光、粉尘、弱纹理与端侧算力下的可行性。</p>
+  <div class="out">产出：多路线对比结论</div></div><button class="shot" type="button" aria-label="放大查看 · 训练记录节选｜PCM 与 PTv3 的损失和验证集 mIoU"><img src="../assets/media/mine/路线对比：四条路线放在同一把尺子上.png" alt="训练记录节选｜PCM 与 PTv3 的损失和验证集 mIoU" width="2859" height="1755" loading="lazy" decoding="async"></button><span class="legend">训练记录节选｜PCM 与 PTv3 的损失和验证集 mIoU</span></div>
+<div class="slide"><div class="step" data-step="3">
+  <div class="sn">STEP 04</div>
+  <h3>落到选型：把技术结论翻成产品语言</h3>
+  <p>对照三组分割样例，检查细小区域是否保留、噪点是否干扰判断。再把采集分辨率、端侧算力和断网运行要求写入设备选型建议。</p>
+  <div class="out">产出：初版设备选型方案</div></div><button class="shot" type="button" aria-label="放大查看 · 分割样例一｜拱顶与侧壁的候选区域"><img src="../assets/media/mine/落到选型：把技术结论翻成产品语言.png" alt="分割样例一｜拱顶与侧壁的候选区域" width="1090" height="838" loading="lazy" decoding="async"></button><span class="legend">分割样例一｜拱顶与侧壁的候选区域</span></div>
+<div class="slide"><div class="step" data-step="3">
+  <div class="sn">STEP 04</div>
+  <h3>落到选型：把技术结论翻成产品语言</h3>
+  <p>对照三组分割样例，检查细小区域是否保留、噪点是否干扰判断。再把采集分辨率、端侧算力和断网运行要求写入设备选型建议。</p>
+  <div class="out">产出：初版设备选型方案</div></div><button class="shot" type="button" aria-label="放大查看 · 分割样例二｜对照拱顶局部响应"><img src="../assets/media/mine/落到选型：把技术结论翻成产品语言1.png" alt="分割样例二｜对照拱顶局部响应" width="1347" height="897" loading="lazy" decoding="async"></button><span class="legend">分割样例二｜对照拱顶局部响应</span></div>
+<div class="slide"><div class="step" data-step="3">
+  <div class="sn">STEP 04</div>
+  <h3>落到选型：把技术结论翻成产品语言</h3>
+  <p>对照三组分割样例，检查细小区域是否保留、噪点是否干扰判断。再把采集分辨率、端侧算力和断网运行要求写入设备选型建议。</p>
+  <div class="out">产出：初版设备选型方案</div></div><button class="shot" type="button" aria-label="放大查看 · 分割样例三｜检查分散的小面积响应"><img src="../assets/media/mine/落到选型：把技术结论翻成产品语言2.png" alt="分割样例三｜检查分散的小面积响应" width="1058" height="816" loading="lazy" decoding="async"></button><span class="legend">分割样例三｜检查分散的小面积响应</span></div>
+</div>
+</div></section>
+  <section class="sec mech" id="mech"><div class="wrap">
+  <div class="sec-mark"><i></i></div>
+  <div class="sec-head"><span class="over">03 · Mechanism</span>
+    <h2 id="conditions">三种工况下，采集、定位和识别各会遇到什么问题？</h2>
+    <p class="sec-lede">弱光下先检查曝光，粉尘中先排查遮挡和噪点，岩壁纹理单一时再看定位是否漂移。沿着同一行，可以追踪问题如何影响最终的病害判断。</p></div>
+  <table class="mine-table risks" aria-labelledby="conditions">
+    <thead><tr><th scope="col">工况</th><th scope="col">01　采集</th><th scope="col">02　定位</th><th scope="col">03　识别</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">弱光</th>
+        <td data-label="01　采集"><b>画面偏暗，裂隙边缘模糊</b>调整补光和曝光时间，检查运动中的画面是否仍有拖影。</td>
+        <td data-label="02　定位"><b>相邻帧可匹配的特征点减少</b>用激光雷达和惯性测量单元（IMU）估算位姿，降低视觉匹配的权重。</td>
+        <td data-label="03　识别"><b>细裂隙与暗部混在一起，容易漏检</b>对照点云剖面检查局部凹陷。点云分辨率不足时，标记位置并补拍近景。</td>
+      </tr>
+      <tr><th scope="row">粉尘</th>
+        <td data-label="01　采集"><b>镜头积灰，激光回波出现噪点</b>检查镜头遮挡，滤除孤立点。遮挡严重的区段待扬尘消散后重新采集。</td>
+        <td data-label="02　定位"><b>漂浮尘点参与配准，轨迹偏移</b>保留多帧中位置稳定的岩壁点，用 IMU 短时补偿，恢复后再与地图对齐。</td>
+        <td data-label="03　识别"><b>残留噪点容易被误判为表面异常</b>对照相邻帧的同一位置，检查异常是否持续存在。证据不足时转人工复核。</td>
+      </tr>
+      <tr><th scope="row">弱纹理</th>
+        <td data-label="01　采集"><b>岩壁颜色相近，缺少可追踪细节</b>同步采集深度与激光点云，从不同角度补扫岩壁轮廓。</td>
+        <td data-label="02　定位"><b>笔直巷道外观重复，难以估计前进距离</b>融合激光与惯性数据。几何结构也重复时，引入里程计或已知位置的标记校正。</td>
+        <td data-label="03　识别"><b>仅凭颜色难以区分裂隙和剥落</b>比较局部深度、曲率和边缘形状，区分细长裂隙与成片凹坑。</td>
+      </tr>
+    </tbody>
+  </table>
+  <p class="mine-note">以上根据实验室复现记录整理。各项应对措施为建议，仍需在矿区逐项验证。</p>
+  <div class="sec-head mine-plan">
+    <h3 id="plans">三种设备方案，如何取舍？</h3>
+    <p class="sec-lede">把推理放在固定节点，可以减轻机器人负担，但要依赖沿线覆盖。V1 拟采用复合防爆方案，以支持断网运行。代价是设备更重，散热和维护更难。</p>
+  </div>
+  <table class="mine-table plans" aria-labelledby="plans">
+    <thead><tr><th scope="col">模式</th><th scope="col">构成</th><th scope="col">优点</th><th scope="col">代价</th><th scope="col">适用场景</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">全本安弱电 + 轨旁或地面算力</th>
+        <td data-label="构成">机器人只搭载传感器和微控制器（MCU），由固定节点负责推理。</td>
+        <td data-label="优点">本体轻、功耗低，认证相对简单。</td>
+        <td data-label="代价">需部署轨旁节点，节点断连时功能降级。</td>
+        <td data-label="适用场景">路线固定、节点覆盖良好的巷道</td>
+      </tr>
+      <tr class="v1"><th scope="row">复合防爆（db+ib）</th>
+        <td data-label="构成">感知与通信采用本质安全型设计，算力与动力模块采用隔爆设计。</td>
+        <td data-label="优点">自主性强，断网后仍可运行。</td>
+        <td data-label="代价">隔爆腔较重，散热与维护难度高。</td>
+        <td data-label="适用场景"><b>本项目 V1</b>需要断网运行的场景</td>
+      </tr>
+      <tr><th scope="row">挂轨 + 确定性里程</th>
+        <td data-label="构成">以轨道编码器为主定位，SLAM 辅助定位。</td>
+        <td data-label="优点">不依赖 GPS，认证边界清晰。</td>
+        <td data-label="代价">需要铺轨，改造工程量和前期投入（CapEx）较大。</td>
+        <td data-label="适用场景">胶带巷或其他固定路线</td>
+      </tr>
+    </tbody>
+  </table>
+  <p class="mine-note">据《产品方案设计》整理。V1 为方案选型，防爆认证与现场适用性尚待核实。</p>
+  <div class="reel documents" role="region" aria-roledescription="轮播" aria-label="方案原图与识别依据">
+<div class="slide"><button class="shot" type="button" aria-label="放大查看 · 产品方案设计｜三种设备方案原表"><img src="../assets/media/mine/产品方案设计.png" alt="产品方案设计｜三种设备方案原表" width="1315" height="216" loading="lazy" decoding="async"></button><span class="legend">产品方案设计｜三种设备方案原表</span></div>
+<div class="slide"><button class="shot" type="button" aria-label="放大查看 · 病害形态｜识别对象与特征原表"><img src="../assets/media/mine/定义边界：把病害、设备、算法写在同一张表上.png" alt="病害形态｜识别对象与特征原表" width="639" height="333" loading="lazy" decoding="async"></button><span class="legend">病害形态｜识别对象与特征原表</span></div>
+</div>
+</div></section>
+
+  <section class="sec" id="result"><div class="wrap">
+    <div class="sec-mark"><i></i></div>
+    <div class="sec-head"><span class="over">04 · Outcome</span><h2>交出去的东西。</h2></div>
+    <div style="margin-top:64px"><div class="stats"><div class="stat"><small>病害类型</small><b>3 类</b><span>裂隙 / 松动 / 剥落</span></div><div class="stat"><small>算法路线</small><b>4 条</b><span>复现与消融对比</span></div><div class="stat"><small>标注依赖</small><b>低</b><span>无监督 / 自监督</span></div><div class="stat"><small>约束</small><b>端侧</b><span>粉尘 · 弱光 · 弱纹理</span></div></div><p class="statnote">实验室横向项目，非矿区落地；识别图为不同画面的实验切片，不代表同一场景的前后对比。</p></div>
+    <div class="exhibit"><h3>SLAM 建图与有图导航用了哪些设备？</h3><p>建图小车用于采集环境数据。有图导航设备则需要在已有地图中确定自身位置。两张实物照片展示实验设备的安装方式，矿用防爆选型另见上表。</p><div class="reel hardware" role="region" aria-roledescription="轮播" aria-label="SLAM 建图与有图导航用了哪些设备？">
+<div class="slide"><button class="shot" type="button" aria-label="放大查看 · SLAM 建图小车｜传感器支架与车载设备"><img src="../assets/media/mine/slam建图小车.jpg" alt="SLAM 建图小车｜传感器支架与车载设备" width="1279" height="1704" loading="lazy" decoding="async"></button><span class="legend">SLAM 建图小车｜传感器支架与车载设备</span></div>
+<div class="slide"><button class="shot" type="button" aria-label="放大查看 · 有图导航设备｜移动底盘与传感器布局"><img src="../assets/media/mine/有图导航设备.jpg" alt="有图导航设备｜移动底盘与传感器布局" width="1704" height="1279" loading="lazy" decoding="async"></button><span class="legend">有图导航设备｜移动底盘与传感器布局</span></div>
+</div></div><div class="exhibit"><h3>从局部点云到完整地图</h3><p>先在局部观察地面、立柱和外墙轮廓，再切换到俯视角度，检查不同区域能否连成完整空间。以下是独立的建图练习，与矿洞病害识别使用不同数据。</p><div class="reel " role="region" aria-roledescription="轮播" aria-label="从局部点云到完整地图">
+<div class="slide"><button class="shot" type="button" aria-label="放大查看 · 室内建图｜房间、通道与设备轮廓"><img src="../assets/media/mine/slam建图1.png" alt="室内建图｜房间、通道与设备轮廓" width="1466" height="800" loading="lazy" decoding="async"></button><span class="legend">室内建图｜房间、通道与设备轮廓</span></div>
+<div class="slide"><button class="shot" type="button" aria-label="放大查看 · 室内建图｜从另一视角检查空间连接"><img src="../assets/media/mine/slam建图2.png" alt="室内建图｜从另一视角检查空间连接" width="1469" height="803" loading="lazy" decoding="async"></button><span class="legend">室内建图｜从另一视角检查空间连接</span></div>
+<div class="slide"><button class="shot" type="button" aria-label="放大查看 · 室外点云｜道路与沿线建筑"><img src="../assets/media/mine/slam实现.png" alt="室外点云｜道路与沿线建筑" width="1647" height="667" loading="lazy" decoding="async"></button><span class="legend">室外点云｜道路与沿线建筑</span></div>
+<div class="slide"><button class="shot" type="button" aria-label="放大查看 · 室外点云｜近处立面与道路边界"><img src="../assets/media/mine/slam实现1.png" alt="室外点云｜近处立面与道路边界" width="1652" height="665" loading="lazy" decoding="async"></button><span class="legend">室外点云｜近处立面与道路边界</span></div>
+<div class="slide"><button class="shot" type="button" aria-label="放大查看 · 室内点云｜地面、立柱与顶板"><img src="../assets/media/mine/slam实现2.png" alt="室内点云｜地面、立柱与顶板" width="1647" height="660" loading="lazy" decoding="async"></button><span class="legend">室内点云｜地面、立柱与顶板</span></div>
+<div class="slide"><button class="shot" type="button" aria-label="放大查看 · SLAM 建图练习｜室内空间的彩色点云"><img src="../assets/media/mine/slam实现3.png" alt="SLAM 建图练习｜室内空间的彩色点云" width="1651" height="666" loading="lazy" decoding="async"></button><span class="legend">SLAM 建图练习｜室内空间的彩色点云</span></div>
+</div></div>
+</div></section>
+
+  <section class="sec"><div class="wrap"><div class="sec-mark"><i></i></div><div class="sec-head"><span class="over">05 · Boundary</span><h2>谁做了什么，什么还没验证。</h2></div><div class="edgegrid" style="margin-top:64px"><div><h3>我负责</h3><ul><li>梳理围岩病害识别需求与验收边界</li><li>负责清洗、切片、标注点云数据</li><li>比较多条算法路线，输出选型建议</li></ul></div><div><h3>协作方</h3><ul><li>协同同组成员完成算法实现与预训练</li><li>甲方提供现场条件与样本</li></ul></div><div><h3>未验证</h3><ul><li>非矿区规模化落地，仅实验室验证</li><li>建图练习与识别实验不是同一次采集</li><li>不承诺准确率指标</li></ul></div></div></div></section>
+  <section class="sec next"><div class="wrap">
+  <span class="over">Next Project</span>
+  <article class="pcard">
+  <span class="glare"></span>
+  <a class="pc-top" href="../work/yuexiu.html" data-cursor="查看案例">
+    <div class="pc-title"><b>越秀 · 标准库与设计协同</b>
+      <svg class="arrow" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M8 24 L24 8 M11 8 H24 V21"/></svg></div>
+    <p class="pc-desc"><span>建研宏图 / 设计协同产品线</span> — 这一版图纸，凭什么可以发出去？</p>
+    <div class="pc-meta"><em>2023—26</em><em>已推广</em><em>审查规则、异常兜底、多端验收</em></div>
+  </a>
+<div class="reel preview" role="region" aria-roledescription="轮播" aria-label="越秀 · 标准库与设计协同">
+<div class="slide"><a href="../work/yuexiu.html" class="shot" aria-label="查看案例 · 越秀 · 标准库与设计协同"><img src="../assets/media/yuexiu/发布：指定发布人，留版本账、并自动审查1.png" alt="问题定位｜从清单跳到图面标记" width="1920" height="911" loading="lazy" decoding="async"></a><span class="legend">问题定位｜从清单跳到图面标记</span></div>
+<div class="slide"><a href="../work/yuexiu.html" class="shot" aria-label="查看案例 · 越秀 · 标准库与设计协同"><img src="../assets/media/yuexiu/发布：指定发布人，留版本账、并自动审查.png" alt="图纸审查｜查看检查项和问题列表" width="1920" height="852" loading="lazy" decoding="async"></a><span class="legend">图纸审查｜查看检查项和问题列表</span></div>
+<div class="slide"><a href="../work/yuexiu.html" class="shot" aria-label="查看案例 · 越秀 · 标准库与设计协同"><img src="../assets/media/yuexiu/构件库构件审查.png" alt="构件审查｜对照三维构件与属性清单" width="1920" height="989" loading="lazy" decoding="async"></a><span class="legend">构件审查｜对照三维构件与属性清单</span></div>
+</div></article>
+</div></section>
+</article>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <div class="fgrid">
+      <div class="fcol"><span class="over">Main</span>
+        <a href="../index.html">作品</a>
+        <a href="../ai.html">AI 应用</a>
+        <a href="../robotics.html">机器人 · 硬件</a></div>
+      <div class="fcol"><span class="over">Contact</span>
+        <a href="mailto:MCS982722766@163.com">MCS982722766@163.com ↗</a>
+        <a href="../assets/docs/苗成森-产品经理-AI应用.pdf" target="_blank" rel="noopener">简历 · AI 应用 ↗</a>
+        <a href="../assets/docs/苗成森-产品经理-硬件集成.pdf" target="_blank" rel="noopener">简历 · 硬件集成 ↗</a></div>
+      <div class="fcol"><span class="over">Base</span>
+        <p>苏州 · 杭州 · 上海<br>可全职到岗 · 周内到岗</p></div>
+    </div>
+    <div class="fbottom">
+      <span>© 2026 苗成森 · 产品作品集</span>
+      <span>图片为项目截图、文档附图或据需求重绘的示意，涉及客户的信息仅用于说明工作方法，不代表对外发布。数据口径见各案例标注。</span>
+    </div>
+  </div>
+</footer>
+<script src="../assets/js/site.js" defer></script>
+</body></html>

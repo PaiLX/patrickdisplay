@@ -1,0 +1,53 @@
+.mine-table {
+  width:100%;
+  margin-top:clamp(28px,4vw,56px);
+  border-collapse:collapse;
+  table-layout:fixed;
+  line-height:1.75;
+  font-size:15px;
+  color:var(--fg-80);
+}
+.mine-table tr {border-bottom:1px solid var(--line)}
+.mine-table th,.mine-table td {
+  text-align:left;
+  vertical-align:top;
+  padding:24px clamp(14px,1.5vw,22px);
+}
+.mine-table th {font-weight:500;color:var(--fg);font-size:16px}
+.mine-table thead th {
+  padding-block:14px;
+  color:var(--fg-60);
+  font-size:13px;
+  border-top:1px solid var(--line);
+}
+.mine-table.risks thead th:first-child {width:11%}
+.mine-table.plans th:nth-child(2) {width:25%}
+.mine-table.plans th:last-child {width:16%}
+.mine-table b {display:block;color:var(--fg);font-weight:500;margin-bottom:6px}
+.mine-table.risks td {color:var(--fg-60);border-left:1px solid var(--line-2)}
+.mine-table .v1 {background:var(--bg-3);box-shadow:inset 2px 0 var(--fg)}
+.mine-note {margin-top:20px;font-size:13px;color:var(--fg-60)}
+.mine-plan {margin-top:clamp(56px,7vw,96px)}
+.mine-plan h3 {font-size:clamp(24px,2.5vw,34px);line-height:1.4}
+@media(max-width:860px) {
+  .mine-table, .mine-table tbody, .mine-table tr {display:block}
+  .mine-table thead {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .mine-table tbody {border-top:1px solid var(--line)}
+  .mine-table tbody tr {padding:20px 14px}
+  .mine-table tbody tr th:first-child {width:100%;display:block;padding:0;font-size:18px}
+  .mine-table tbody tr td,.mine-table.risks td {
+    display:grid;
+    grid-template-columns:5em 1fr;
+    gap:4px 12px;
+    padding:16px 0 0;
+    border:0;
+  }
+  .mine-table td::before {content:attr(data-label);font-size:13px;color:var(--fg-60);padding-top:2px;grid-row:1 / span 2}
+  .mine-table b {margin:0}
+}
+@media(max-width:420px) {
+  .mine-table.risks td {display:block}
+  .mine-table.risks td::before {display:block;margin-bottom:4px}
+}
+
+@media(max-width:620px){.case-h br{display:initial}.case-h span{display:block}.case-h{text-wrap:wrap}}

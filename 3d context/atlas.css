@@ -1,0 +1,4 @@
+main{min-height:100svh;display:grid;place-items:center;align-content:center;gap:12px;padding:18px;background:radial-gradient(ellipse at center,#132642,#090f17 72%,#0e0f11);overflow:clip}
+h1{font-size:18px}h1 span,p{font-size:14px;color:#c1cee1;font-weight:400}
+.atlas .home-field{width:min(91vw,80svh);margin:0}
+.atlas canvas{touch-action:none}
