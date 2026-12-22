@@ -183,12 +183,5 @@ window.buildArchitecture = function (id, {dot, line, random}) {
         frame((u,v)=>[x+u,top+.018,z-v],w*.48,d*.46,blue,.83);
       }
     });
-    frame((u,v)=>[u,.021,v],1.636,1.1,blue,.62);
-    for(const z of [-.174,.208,.531]) {
-      for (const s of [-1,1]) line([-.806,.03,z+.016*s],[.806,.03,z+.016*s],blue,.45);
-      for(let x=-.79;x<.79;x+=.026) dot(x,.036,z,cyan,random()*.79+.26,.95);
-    }
-    for(const x of [-.521,-.225,.083,.392,.653])
-      line([x,.032,-.548],[x,.032,.548],cyan,.42);
   }
 };

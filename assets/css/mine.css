@@ -21,14 +21,9 @@
   border-top:1px solid var(--line);
 }
 .mine-table.risks thead th:first-child {width:11%}
-.mine-table.plans th:nth-child(2) {width:25%}
-.mine-table.plans th:last-child {width:16%}
 .mine-table b {display:block;color:var(--fg);font-weight:500;margin-bottom:6px}
 .mine-table.risks td {color:var(--fg-60);border-left:1px solid var(--line-2)}
-.mine-table .v1 {background:var(--bg-3);box-shadow:inset 2px 0 var(--fg)}
 .mine-note {margin-top:20px;font-size:13px;color:var(--fg-60)}
-.mine-plan {margin-top:clamp(56px,7vw,96px)}
-.mine-plan h3 {font-size:clamp(24px,2.5vw,34px);line-height:1.4}
 @media(max-width:860px) {
   .mine-table, .mine-table tbody, .mine-table tr {display:block}
   .mine-table thead {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}

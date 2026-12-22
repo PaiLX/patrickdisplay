@@ -73,11 +73,6 @@ window.buildTerrain = function (id, {dot, line, random}) {
     line([-.265,.66,-.54],[.265,.66,-.54],steel,.26);
     line([-.047,.61,-.53],[.047,.61,-.53],orange,.98,1.3);
 
-    for (let i=0;i<1560;i++) {
-      const x=jitter(1.75), z=jitter(1.19);
-      const h=max(0,abs(x)-.27)*.19;
-      dot(x,.009+random()*(h+.016),z,abs(x)<.31 ? blue : steel,.15+.3*random());
-    }
     for (let i=0; i<=11; i++) {
       const z=.56-.096*i, w=.27+.082*z;
       line([-w,.035,z],[w,.035,z],orange,.55+.47*z);
@@ -90,16 +85,14 @@ window.buildTerrain = function (id, {dot, line, random}) {
   }
 
   if (id !== 1) return;
-  // Survey patch, with a bright edge exactly where the expanding beam meets it.
+  // Scan beam and the edge of its footprint.
   function height(x,z) {
     return .078+.041*sin(6*x+z*2)*cos(8*z)+.018*sin(z*13+3*x)+.009*cos(x*21+z*6);
   }
-  for (let i=-52; i<=52; i++) for (let j=-33; j<=33; j++) {
-    const x=i*.016, z=j*.017, r=hypot(x/.606,(z-.119)/.405);
-    if (r>1.02 && i%5 && j%5) continue;
-    const edge = abs(r-1)<.021;
-    dot(x,height(x,z),z,edge ? ice : r<1 ? aqua : blue,
-      edge ? .94 : r<1 ? (i%5 && j%5 ? .27 : .58) : .24,edge ? 1.24 : .93);
+  for (let i=0; i<240; i++) {
+    const angle=2*PI*i/240;
+    const x=.606*cos(angle), z=.405*sin(angle)+.119;
+    dot(x,height(x,z),z,i%5 ? aqua : ice,.68+.3*random(),1.18);
   }
   for (let i=0; i<1890; i++) {
     const t=sqrt(random()), a=2*PI*random(), r=.048+.952*t;

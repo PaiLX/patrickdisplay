@@ -282,6 +282,8 @@
   const number = n => String(n).padStart(2, '0');
   doc.querySelectorAll('.reel').forEach(root => {
     const slides = Array.from(root.children);
+    const multiple = slides.length > 1;
+    root.classList.toggle('single', !multiple);
     const toolbar = doc.createElement('div');
     toolbar.className = 'controls';
     toolbar.innerHTML = '<span class="counter"></span><span class="caption" aria-live="polite" aria-atomic="true"></span>';
@@ -332,12 +334,18 @@
         if (!viewer.showModal) return window.open(button.querySelector('img').src, '_blank');
         root.dataset.viewing = '';
         activeReel = change;
+        viewer.querySelectorAll('.prev,.next-slide').forEach(button => button.hidden = !multiple);
         viewer.showModal();
         show(index);
       };
     });
-    arrows(toolbar, change);
-    navigation(root, change);
+    if (multiple) {
+      arrows(toolbar, change);
+      navigation(root, change);
+    } else {
+      count.hidden = true;
+      root.removeAttribute('aria-roledescription');
+    }
     root.append(toolbar);
     root.classList.add('ready');
     show(0);

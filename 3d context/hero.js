@@ -1,19 +1,18 @@
-/* Five local point scans share an orthographic view with a screen-space glass stage. */
+/* Five local point scans share an orthographic view along a horizontal timeline. */
 (() => {
   const panel = document.querySelector('.home-field');
-  if (!panel || !window.buildArchitecture || !window.buildTerrain || !window.drawStage) return;
+  if (!panel || !window.buildArchitecture || !window.buildTerrain) return;
   const T = window.THREE;
   const canvas = panel.querySelector('canvas');
   const backdrop = document.createElement('canvas');
   backdrop.className = 'stage';
   backdrop.setAttribute('aria-hidden', 'true');
   panel.prepend(backdrop);
-  const pause = panel.querySelector('.motion');
+  const pause = document.querySelector('.field-tools .motion');
   const links = [...panel.querySelectorAll('.field-links a')];
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  const compact = matchMedia('(max-width: 920px)');
   const full = document.body.classList.contains('atlas');
-  let paused = reduced.matches, visible = true, mobile, frame, last = 0;
+  let paused = reduced.matches, visible = true, frame, last = 0;
   let turn = 0, pitch = 0, zoom = 1, drag, phase = 0, active = -1;
   let width, height, dpr, stations;
   let seed = 14107;
@@ -145,15 +144,12 @@
     route=cloud({points,colors,info},-1);
   }
   function layout() {
-    const span = Math.min(width*.081,height*.134);
-    const slope = full ? .13 : .105;
+    const scale = Math.min(width / 12.8, height * .42);
+    const labelY = height - 64;
+    const y = labelY - scale * .28;
     return links.map((link,i)=>{
-      const x = width*(mobile ? (i%2 ? .725 : .275) : .16+.178*i);
-      const y = mobile ? (height-70)*(.192+i*.188) : height*(.83-slope*i);
-      const scale = mobile ? Math.min(width*.228,height*.10) : span*(1.065-i*.035);
-      const labelX = mobile ? width-x : x+scale*.26;
-      const labelY = mobile ? y-scale*.48 : y+scale*.36;
-      link.style.setProperty('--x',labelX+'px');
+      const x = width * (i + .5) / links.length;
+      link.style.setProperty('--x',x+'px');
       link.style.setProperty('--y',labelY+'px');
       return {x,y,scale};
     });
@@ -214,13 +210,19 @@
   function resize() {
     width=panel.clientWidth;
     height=panel.clientHeight;
-    mobile=compact.matches;
     dpr=Math.min(devicePixelRatio,2);
     stations=layout();
     seed=81532;
-    const path=window.drawStage(backdrop,stations,width,height,dpr,mobile,random);
+    backdrop.width=width*dpr;
+    backdrop.height=height*dpr;
+    stage.scale(dpr,dpr);
+    const axisY=stations[0].y + stations[0].scale * .17;
+    const path=stations.map(({x})=>[x,axisY]);
+    stage.fillStyle='#316761';
+    stage.fillRect(path[0][0],axisY,path.at(-1)[0]-path[0][0],1);
     panel.classList.add('ready');
     if(!renderer || lost) return staticView();
+    pause.hidden=false;
     camera.right=width;
     camera.bottom=-height;
     camera.updateProjectionMatrix();
@@ -262,6 +264,7 @@
     const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
     if(!drag.moved && Math.hypot(dx,dy)<6) return;
     drag.moved=true;
+    if(e.pointerType==='touch') return;
     turn=drag.turn+dx*.008;
     pitch=T.MathUtils.clamp(drag.pitch+dy*.004,-.32,.25);
     if(paused) paint();
@@ -301,5 +304,4 @@
   new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;sync()}).observe(panel);
   const observer=new ResizeObserver(resize);
   observer.observe(panel);
-  if (!full) observer.observe(document.querySelector('.hero-copy'));
 })();
