@@ -7,7 +7,7 @@
 <meta property="og:type" content="article">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23101010'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%23F2F2F2'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="../assets/css/site.css">
-<link rel="stylesheet" href="../assets/css/mine.css">
+<link rel="stylesheet" href="../assets/css/mine.css?v=2">
 </head><body>
 <div class="curtain"><span>苗成森 — 产品作品集</span><i></i></div>
 <header class="top">
@@ -110,6 +110,34 @@
     </tbody>
   </table>
   <p class="mine-note">以上根据实验室复现记录整理。各项应对措施为建议，仍需在矿区逐项验证。</p>
+  <div class="sec-head mine-plan">
+    <h3 id="plans">三种设备方案，如何取舍？</h3>
+    <p class="sec-lede">把推理放在固定节点，可以减轻机器人负担，但要依赖沿线覆盖。V1 拟采用复合防爆方案，以支持断网运行。代价是设备更重，散热和维护更难。</p>
+  </div>
+  <table class="mine-table plans" aria-labelledby="plans">
+    <thead><tr><th scope="col">模式</th><th scope="col">构成</th><th scope="col">优点</th><th scope="col">代价</th><th scope="col">适用场景</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">全本安弱电 + 轨旁或地面算力</th>
+        <td data-label="构成">机器人只搭载传感器和微控制器（MCU），由固定节点负责推理。</td>
+        <td data-label="优点">本体轻、功耗低，认证相对简单。</td>
+        <td data-label="代价">需部署轨旁节点，节点断连时功能降级。</td>
+        <td data-label="适用场景">路线固定、节点覆盖良好的巷道</td>
+      </tr>
+      <tr class="v1"><th scope="row">复合防爆（db+ib）</th>
+        <td data-label="构成">感知与通信采用本质安全型设计，算力与动力模块采用隔爆设计。</td>
+        <td data-label="优点">自主性强，断网后仍可运行。</td>
+        <td data-label="代价">隔爆腔较重，散热与维护难度高。</td>
+        <td data-label="适用场景"><b>本项目 V1</b>需要断网运行的场景</td>
+      </tr>
+      <tr><th scope="row">挂轨 + 确定性里程</th>
+        <td data-label="构成">以轨道编码器为主定位，SLAM 辅助定位。</td>
+        <td data-label="优点">不依赖 GPS，认证边界清晰。</td>
+        <td data-label="代价">需要铺轨，改造工程量和前期投入（CapEx）较大。</td>
+        <td data-label="适用场景">胶带巷或其他固定路线</td>
+      </tr>
+    </tbody>
+  </table>
+  <p class="mine-note">据《产品方案设计》整理。V1 为方案选型，防爆认证与现场适用性尚待核实。</p>
 </div></section>
 
   <section class="sec" id="result"><div class="wrap">
