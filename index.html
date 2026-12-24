@@ -1,158 +1,140 @@
-<!doctype html><html lang="zh-CN"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>苗成森 · 产品作品集</title>
-<meta name="description" content="图纸、模型、影像、点云，四种现场数据，我都做过把它变成流程。">
-<meta property="og:title" content="苗成森 · 产品经理 · 工程数字化 / 机器人">
-<meta property="og:description" content="图纸、模型、影像、点云，四种现场数据，我都做过把它变成流程。">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23101010'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%23F2F2F2'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="assets/css/site.css?v=4">
-</head><body>
-<div class="curtain"><span>苗成森 — 产品作品集</span><i></i></div>
-<header class="top">
-  <a class="brand" href="index.html"><b>苗成森</b><small>产品经理</small></a>
-  <nav class="pill" data-pill>
-    <span class="pill-ind"></span>
-    <a href="index.html" aria-current="page">作品</a>
-    <a href="ai.html">AI 应用</a>
-    <a href="robotics.html">机器人 · 硬件</a>
-  </nav>
-  <div class="top-r">
-    <a href="assets/docs/苗成森-产品经理-AI应用.pdf" target="_blank" rel="noopener">简历 PDF <i>↗</i></a>
-    <a href="mailto:MCS982722766@163.com">邮箱 <i>↗</i></a>
-  </div>
-</header>
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#000AC4">
+<title>苗成森 · 产品经理作品集</title>
+<link rel="stylesheet" href="assets/css/folio.css?v=8">
+<script defer src="3d%20context/three.min.js"></script>
+<script defer src="3d%20context/terrain.js"></script>
+<script defer src="3d%20context/architecture.js"></script>
+<script defer src="3d%20context/navigation.js"></script>
+<script defer src="assets/js/folio.js?v=8"></script>
+<link rel="stylesheet" href="assets/css/showcase.css">
+<script defer src="assets/js/credentials.js"></script>
+</head>
+<body>
+<svg aria-hidden="true" style="position:absolute;width:0;height:0"><defs>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+<symbol id="mark" viewBox="0 0 44 32"><path fill="currentColor" stroke="none" d="M0 30 12 2h6L6 30Zm11 0L23 2h6L17 30Zm11 0L34 2h6l4 28h-7l-2-15-7 15Z"/></symbol>
+</defs></svg>
+<header><div class="frame bar">
+<a class="brand" href="#top"><svg><use href="#mark"/></svg>苗成森</a>
+<nav id="menu"><a href="#work">精选作品</a><a href="#about">关于我</a><a href="#credentials">证书与奖项</a><a href="#resume">简历</a></nav>
+<a class="talk" href="#contact">联系我 <svg class="ne"><use href="#arrow"/></svg></a>
+<button id="toggle" aria-controls="menu" aria-expanded="false" aria-label="切换导航"><i></i><i></i></button>
+</div></header>
 <main>
-<section class="hero lab">
-  <div class="wrap">
-    <div class="hero-copy"><div class="discipline">产品经理 · 工程数字化 / 机器人</div><h1 class="hero-h">图纸、模型、影像、点云，<br>四种现场数据，<br>我都做过<em class="sf">把它变成流程</em>。</h1>
-    <p class="hero-sub"><span class="dim">既懂业务，又了解技术，做过 AI 辅助设计、也做过硬件集成产品。</span><span class="dim">现在在西交利物浦大学做机器人方向的深度学习研究。可全职到岗。</span></p></div>
-<div class="field-viewport"><div class="home-field">
-<canvas tabindex="0" aria-label="五个项目节点组成的粒子时间线，拖动旋转，左右键调整角度，按住 Shift 滚动缩放"></canvas>
-<nav class="field-links" aria-label="数字化流程项目入口">
-  <a href="work/mine.html"><i aria-hidden="true">01</i><span>矿洞感知<small lang="en">Mine perception</small></span></a>
-  <a href="work/uav.html"><i aria-hidden="true">02</i><span>无人机巡检<small lang="en">Drone inspection</small></span></a>
-  <a href="work/gold.html"><i aria-hidden="true">03</i><span>AI 设计<small lang="en">AI design</small></span></a>
-  <a href="work/yuexiu.html"><i aria-hidden="true">04</i><span>越秀标准库<small lang="en">Smart review</small></span></a>
-  <a href="work/twin.html"><i aria-hidden="true">05</i><span>数字孪生<small lang="en">Digital twin</small></span></a>
-</nav>
+<section class="hero" id="top">
+<div id="stage" role="region" aria-label="三维粒子项目展台">
+<canvas id="cloud" tabindex="0" aria-label="拖动旋转，左右键切换模型，回车查看案例，双击复位"></canvas>
+<div class="tools"><span>拖动旋转</span>
+<button id="reset" aria-label="重置视角" title="重置视角"><svg viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6"/></svg></button>
+<button id="motion" aria-label="暂停动画" title="暂停动画"><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="3"/></svg></button></div>
+<div class="chooser" role="group" aria-label="选择粒子模型">
+<button data-project="mine" aria-pressed="false"><canvas aria-hidden="true" width="210" height="138"></canvas>矿洞巡检</button>
+<button data-project="agv" aria-pressed="false" data-title="Go2 / AGV 建图与导航" aria-label="Go2 / AGV 建图与导航"><canvas aria-hidden="true" width="210" height="138"></canvas>Go2/AGV建图导航</button>
+<button data-project="uav" aria-pressed="true"><canvas aria-hidden="true" width="210" height="138"></canvas>无人机巡检</button>
+<button data-project="gold" aria-pressed="false"><canvas aria-hidden="true" width="210" height="138"></canvas>AI 设计</button>
+<button data-project="yuexiu" aria-pressed="false"><canvas aria-hidden="true" width="210" height="138"></canvas>项目管理平台</button>
+<button data-project="twin" aria-pressed="false"><canvas aria-hidden="true" width="210" height="138"></canvas>数字孪生</button>
 </div></div>
-<div class="field-tools">
-  <span class="field-hint">左右滑动查看五个项目</span>
-  <a class="expand" href="3d%20context/index.html">展开场景 ↗</a>
-  <button type="button" class="motion" hidden>暂停</button>
+<div class="frame intro">
+<div class="kicker"><i></i>产品经理 <span>/</span> PRODUCT MANAGER</div>
+<h1><span>你好，</span><span>我是苗成森<span class="period">。</span></span></h1>
+<p>聚焦智能化技术落地的产品经理。<br>服务近十家央国企客户，落地数十项产品，覆盖设计、工程、巡检现场。<br>擅长把定制需求收敛为标准组件与接口，推动项目试点走向可复制的产品。</p>
+<ul class="skills" aria-label="个人标签">
+<li>AI 场景落地</li><li>产品标准化</li><li>ROS 2 · SLAM</li><li>无人机巡检</li><li>软硬件集成</li>
+</ul>
+<div class="actions"><a class="solid" href="#work">浏览作品 <svg class="down"><use href="#arrow"/></svg></a><a class="textlink" href="#resume">查看简历 <svg class="ne"><use href="#arrow"/></svg></a></div>
 </div>
-  </div>
-  <div class="cue"><a href="#work" aria-label="向下滚动"><svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M13 3 V22 M5 15 L13 23 L21 15"/></svg></a></div>
+<div class="frame dock">
+<a href="#work" class="scroll"><span></span>向下浏览</a>
+<div class="pager"><span class="counter"><b>03</b> / 06</span><a class="caption" aria-live="polite" href="work/uav.html"><span>无人机巡检</span><svg class="ne"><use href="#arrow"/></svg></a>
+<button aria-label="上一个项目" id="prev"><svg class="left"><use href="#arrow"/></svg></button>
+<button aria-label="下一个项目" id="next"><svg><use href="#arrow"/></svg></button></div>
+</div>
 </section>
+<section class="frame chapter" id="work">
+<div class="label">01　/　SELECTED WORK</div>
+<h5>展示数据已脱敏处理，仅为产品部分示意，非真实业务数据</h5>
+<div class="heading"><h2>精选作品<sup>06</sup></h2><div class="filters" role="group" aria-label="筛选案例">
+<button aria-pressed="true" data-kind="all">全部</button><button aria-pressed="false" data-kind="ai">AI 应用</button><button aria-pressed="false" data-kind="robot">机器人与硬件</button><button aria-pressed="false" data-kind="build">工程数字化</button>
+</div></div>
+<div class="works">
+<a href="work/gold.html" class="project gold" data-types="ai build">
+<div class="cover"><div class="composition"><div class="main-shot"><img loading="lazy" src="assets/media/gold/规则变图纸-水平衡图.png" alt="水平衡图"></div><div class="detail-shot"><img loading="lazy" src="assets/media/gold/电力配置表.png" alt="电力配置表"></div></div><div class="plate"><b>CAD</b>电力配置表　/　水平衡图</div></div>
+<div class="info"><b>A–01</b><span>首版已上线</span></div>
+<h3>中国黄金 · AI 辅助设计<svg class="ne"><use href="#arrow"/></svg></h3><p>我调研了设计院的 18 个专业。并负责其中 6–7 个专业的CAD生图，最终可以业务数据自动生成图纸和配套可研报告。</p></a>
+<a href="work/uav.html" class="project uav" data-types="ai robot">
+<div class="cover"><div class="composition"><div class="main-shot"><img loading="lazy" src="assets/img/uav/uav-07.webp" alt="巡检大屏 · 演示数据"></div><div class="detail-shot"><canvas width="360" height="302" aria-hidden="true" id="flight-figure"></canvas></div></div><div class="plate"><b>UAV</b>无人机　/　巡检看板（演示）</div></div>
+<div class="info"><b>A–02</b><span>已交付试用版</span></div>
+<h3>无人机与地面协同巡检<svg class="ne"><use href="#arrow"/></svg></h3><p>航拍结束后，影像和航迹自动同步到巡检平台，现场人员不用再跨平台操作、手动导出、上传成果。</p></a>
+<a href="work/mine.html" class="project mine" data-types="ai robot">
+<div class="cover"><div class="composition"><div class="detail-shot"><img loading="lazy" src="assets/media/mine/数据先行：先让数据说得清.png" alt="原始点云"></div><div class="main-shot"><img loading="lazy" src="assets/media/mine/落到选型：把技术结论翻成产品语言.png" alt="点云分割"></div></div><div class="plate"><b>3D</b>原始点云　/　分割结果</div></div>
+<div class="info"><b>A–03A</b><span>实验室验证</span></div>
+<h3>矿洞病害识别<svg class="ne"><use href="#arrow"/></svg></h3><p>矿洞里标注过的样本很少。我和团队用无监督学习，研究怎样从点云中找出围岩病害。</p></a>
+<a href="work/agv.html" class="project agv" data-types="robot">
+<div class="cover"><div class="composition"><div class="main-shot"><img loading="lazy" src="assets/img/agv/slam实现3.png" alt="室内点云"></div><div class="detail-shot"><img loading="lazy" src="assets/img/agv/有图导航go2-xt16.jpg" alt="宇树 Go2"></div></div><div class="plate"><b>SLAM</b>宇树 Go2　/　室内点云</div></div>
+<div class="info"><b>A–03B</b><span>实验室开发</span></div>
+<h3>Go2 / AGV 建图与导航<svg class="ne"><use href="#arrow"/></svg></h3><p>我在 AGV 和宇树 Go2 上搭建了 SLAM 算法，让机器人实现有图导航、建图和定位。</p></a>
+<a href="work/yuexiu.html" class="project yuexiu" data-types="build">
+<div class="cover"><div class="composition"><div class="main-shot"><img loading="lazy" src="assets/media/yuexiu/发布：指定发布人，留版本账、并自动审查1.png" alt="图纸批注"></div><div class="detail-shot"><img loading="lazy" src="assets/media/yuexiu/发布：指定发布人，留版本账、并自动审查.png" alt="审查清单"></div></div><div class="plate"><b>BIM</b>问题清单　/　图纸批注</div></div>
+<div class="info"><b>A–04</b><span>全国推广</span></div>
+<h3>项目管理平台<svg class="ne"><use href="#arrow"/></svg></h3><p>我负责智能审查、标准库和项目选配、巡检等产品。平台在全国推广后，已有上百个项目在线使用。</p></a>
+<a href="work/twin.html" class="project twin" data-types="build robot">
+<div class="cover"><div class="composition"><div class="main-shot"><img loading="lazy" src="assets/img/twin/twin-01.webp" alt="地形与业务图层"></div><div class="detail-shot"><img loading="lazy" src="assets/media/twin/服务变场景：只认已发布.png" alt="图层配置"></div></div><div class="plate"><b>GIS</b>图层配置　/　三维场景</div></div>
+<div class="info"><b>A–05</b><span>内部平台</span></div>
+<h3>数字孪生基座平台<svg class="ne"><use href="#arrow"/></svg></h3><p>无人机航测、UWB 定位和智能碾压共用一套三维组件，新项目可以直接复用已有接口。</p></a>
+</div>
 
-<section class="sec" id="work"><div class="wrap">
-  <div class="sec-mark"><i></i></div>
-  <div class="sec-head"><span class="over">Selected Work '26</span>
-    <h2>五个案例，每个都回答一个具体问题。</h2>
-    <p class="sec-lede">点进去是完整过程——背景、步骤、结果，以及什么还没验证。</p></div>
-  <div class="cards"><article class="pcard">
-  <span class="glare"></span>
-  <a class="pc-top" href="work/gold.html" data-cursor="查看案例">
-    <div class="pc-title"><b>中国黄金 · AI 智能设计平台</b>
-      <svg class="arrow" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M8 24 L24 8 M11 8 H24 V21"/></svg></div>
-    <p class="pc-desc"><span>中国黄金设计院 / AI 生图模块</span> — 一条资料齐全的水平衡图，机器能实现到什么程度？</p>
-    <div class="pc-meta"><em>2025—26</em><em>首版上线</em><em>生图规则、插件交互、验收放行</em></div>
-  </a>
-<div class="reel preview" role="region" aria-roledescription="轮播" aria-label="中国黄金 · AI 智能设计平台">
-<div class="slide"><a href="work/gold.html" class="shot" aria-label="查看案例 · 中国黄金 · AI 智能设计平台"><img src="assets/media/gold/规则变图纸-水平衡图.png" alt="水平衡图｜按项目水量和流向保留适用分支" width="1920" height="950" loading="lazy" decoding="async"></a><span class="legend">水平衡图｜按项目水量和流向保留适用分支</span></div>
-<div class="slide"><a href="work/gold.html" class="shot" aria-label="查看案例 · 中国黄金 · AI 智能设计平台"><img src="assets/img/gold/gold-10.webp" alt="白底图纸｜核对水量标注与图例" width="1592" height="999" loading="lazy" decoding="async"></a><span class="legend">白底图纸｜核对水量标注与图例</span></div>
-<div class="slide"><a href="work/gold.html" class="shot" aria-label="查看案例 · 中国黄金 · AI 智能设计平台"><img src="assets/media/gold/输入变命令：能力挂进 CAD 菜单.png" alt="CAD 插件｜从专业菜单调用绘图命令" width="1920" height="911" loading="lazy" decoding="async"></a><span class="legend">CAD 插件｜从专业菜单调用绘图命令</span></div>
-</div></article><article class="pcard">
-  <span class="glare"></span>
-  <a class="pc-top" href="work/uav.html" data-cursor="查看案例">
-    <div class="pc-title"><b>无人机巡检 · 无人机、枪机空地一体</b>
-      <svg class="arrow" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M8 24 L24 8 M11 8 H24 V21"/></svg></div>
-    <p class="pc-desc"><span>品茗科技 / 无人机飞控与 AI 巡检</span> — 航拍结束之后，这张照片怎么自己找到它的任务？</p>
-    <div class="pc-meta"><em>2026</em><em>可试用</em><em>飞控流程、归档规则、复核兜底</em></div>
-  </a>
-<div class="reel preview" role="region" aria-roledescription="轮播" aria-label="无人机巡检 · 无人机、枪机空地一体">
-<div class="slide"><a href="work/uav.html" class="shot" aria-label="查看案例 · 无人机巡检 · 无人机、枪机空地一体"><img src="assets/img/uav/uav-07.webp" alt="空地一体巡检大屏｜现场位置、告警与台账（演示数据）" width="1326" height="746" loading="lazy" decoding="async"></a><span class="legend">空地一体巡检大屏｜现场位置、告警与台账（演示数据）</span></div>
-</div></article><article class="pcard">
-  <span class="glare"></span>
-  <a class="pc-top" href="work/mine.html" data-cursor="查看案例">
-    <div class="pc-title"><b>金矿矿洞 · 感知与建图</b>
-      <svg class="arrow" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M8 24 L24 8 M11 8 H24 V21"/></svg></div>
-    <p class="pc-desc"><span>先进机器人实验室 / 横向研究</span> — 弱光、粉尘、标注稀缺——机器人怎么先看得见，再认得出？</p>
-    <div class="pc-meta"><em>2026</em><em>实验室</em><em>需求边界、数据与算法对比、设备方案选型</em></div>
-  </a>
-<div class="reel preview" role="region" aria-roledescription="轮播" aria-label="金矿矿洞 · 感知与建图">
-<div class="slide"><a href="work/mine.html" class="shot" aria-label="查看案例 · 金矿矿洞 · 感知与建图"><img src="assets/media/mine/slam实现3.png" alt="SLAM 建图练习｜室内空间的彩色点云" width="1651" height="666" loading="lazy" decoding="async"></a><span class="legend">SLAM 建图练习｜室内空间的彩色点云</span></div>
-<div class="slide"><a href="work/mine.html" class="shot" aria-label="查看案例 · 金矿矿洞 · 感知与建图"><img src="assets/media/mine/slam建图1.png" alt="实验室建图｜从俯视角度查看空间结构" width="1466" height="800" loading="lazy" decoding="async"></a><span class="legend">实验室建图｜从俯视角度查看空间结构</span></div>
-<div class="slide"><a href="work/mine.html" class="shot" aria-label="查看案例 · 金矿矿洞 · 感知与建图"><img src="assets/media/mine/落到选型：把技术结论翻成产品语言.png" alt="病害识别实验｜拱形表面的分割结果" width="1090" height="838" loading="lazy" decoding="async"></a><span class="legend">病害识别实验｜拱形表面的分割结果</span></div>
-</div></article><article class="pcard">
-  <span class="glare"></span>
-  <a class="pc-top" href="work/yuexiu.html" data-cursor="查看案例">
-    <div class="pc-title"><b>越秀 · 标准库与设计协同</b>
-      <svg class="arrow" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M8 24 L24 8 M11 8 H24 V21"/></svg></div>
-    <p class="pc-desc"><span>建研宏图 / 设计协同产品线</span> — 这一版图纸，凭什么可以发出去？</p>
-    <div class="pc-meta"><em>2023—26</em><em>已推广</em><em>审查规则、异常兜底、多端验收</em></div>
-  </a>
-<div class="reel preview" role="region" aria-roledescription="轮播" aria-label="越秀 · 标准库与设计协同">
-<div class="slide"><a href="work/yuexiu.html" class="shot" aria-label="查看案例 · 越秀 · 标准库与设计协同"><img src="assets/media/yuexiu/发布：指定发布人，留版本账、并自动审查1.png" alt="问题定位｜从清单跳到图面标记" width="1920" height="911" loading="lazy" decoding="async"></a><span class="legend">问题定位｜从清单跳到图面标记</span></div>
-<div class="slide"><a href="work/yuexiu.html" class="shot" aria-label="查看案例 · 越秀 · 标准库与设计协同"><img src="assets/media/yuexiu/发布：指定发布人，留版本账、并自动审查.png" alt="图纸审查｜查看检查项和问题列表" width="1920" height="852" loading="lazy" decoding="async"></a><span class="legend">图纸审查｜查看检查项和问题列表</span></div>
-<div class="slide"><a href="work/yuexiu.html" class="shot" aria-label="查看案例 · 越秀 · 标准库与设计协同"><img src="assets/media/yuexiu/构件库构件审查.png" alt="构件审查｜对照三维构件与属性清单" width="1920" height="989" loading="lazy" decoding="async"></a><span class="legend">构件审查｜对照三维构件与属性清单</span></div>
-</div></article><article class="pcard">
-  <span class="glare"></span>
-  <a class="pc-top" href="work/twin.html" data-cursor="查看案例">
-    <div class="pc-title"><b>数字孪生基座平台</b>
-      <svg class="arrow" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M8 24 L24 8 M11 8 H24 V21"/></svg></div>
-    <p class="pc-desc"><span>品茗科技 / 数字孪生平台</span> — 一套三维场景，怎么能被十个项目同时用而不互相拖垮？</p>
-    <div class="pc-meta"><em>2026</em><em>迭代中</em><em>能力边界、接入规范、组件复用</em></div>
-  </a>
-<div class="reel preview" role="region" aria-roledescription="轮播" aria-label="数字孪生基座平台">
-<div class="slide"><a href="work/twin.html" class="shot" aria-label="查看案例 · 数字孪生基座平台"><img src="assets/img/twin/twin-01.webp" alt="孪生场景｜在三维地形上叠加业务图层" width="1600" height="794" loading="lazy" decoding="async"></a><span class="legend">孪生场景｜在三维地形上叠加业务图层</span></div>
-<div class="slide"><a href="work/twin.html" class="shot" aria-label="查看案例 · 数字孪生基座平台"><img src="assets/media/twin/服务变场景：只认已发布.png" alt="场景配置｜选择环境效果" width="1319" height="744" loading="lazy" decoding="async"></a><span class="legend">场景配置｜选择环境效果</span></div>
-<div class="slide"><a href="work/twin.html" class="shot" aria-label="查看案例 · 数字孪生基座平台"><img src="assets/media/twin/服务变场景：只认已发布2.png" alt="地图工具｜从场景中调出分析工具" width="1320" height="740" loading="lazy" decoding="async"></a><span class="legend">地图工具｜从场景中调出分析工具</span></div>
-</div></article></div>
-</div></section>
-
-<section class="sec"><div class="wrap">
-  <div class="sec-mark"><i></i></div>
-  <span class="over" style="margin-bottom:48px">At a Glance</span>
-  <div class="stats"><div class="stat"><small>B 端经验</small><b>5 年</b><span>设计、工程 → 企业软件 → 机器人</span></div><div class="stat"><small>产品线 0→1</small><b>6 条</b><span>从需求到上线推广</span></div><div class="stat"><small>千万级项目</small><b>2 个</b><span>交付与验收</span></div><div class="stat"><small>在读</small><b>机器人硕士</b><span>西交利物浦大学</span></div></div>
-</div></section>
-
-<section class="sec"><div class="wrap">
-  <div class="sec-mark"><i></i></div>
-  <div class="sec-head"><span class="over">About</span>
-    <h2>设计、工程 → 企业软件 → 机器人。</h2>
-    <p class="sec-lede">如何充分挖掘客户痛点与需求，并在现有软硬件技术范围内，更好的通过自身产品能力赋能业务场景及使用人群。</p></div>
-  <div class="timeline">
-    <div class="t"><small>2026.10 — 至今</small><b>先进机器人实验室</b><span>研究助理 · 点云语义分割、SLAM 建图、平台二次开发</span></div>
-    <div class="t"><small>2026.06 — 2026.10</small><b>品茗科技</b><span>市场产品经理/产品经理 · 无人机飞控、数字孪生、AI 巡检</span></div>
-    <div class="t"><small>2023.02 — 2026.06</small><b>建研宏图</b><span>产品经理 · 智能设计、标准库、企业协同</span></div>
-    <div class="t"><small>2021.07 — 2023.02</small><b>重庆市建筑设计院 / 中建七局</b><span>产品专员/建筑设计师 · 产品设计、图纸深化</span></div>
-  </div>
-</div></section>
+</section>
+<section class="frame chapter" id="about">
+<div class="label">02　/　ABOUT</div>
+<div class="bio"><div><h2>关于我</h2><p>我本科在西藏大学学建筑。刚工作时，我参与内部平台的需求调研和验收，也做三维建模、审图。后来在建研宏图，我负责的产品里就有一款审图工具。</p><p>现在我在西交利物浦大学读先进机器人技术系统硕士，结合数字孪生产品搭建及IOT经验，在实验室做点云语义分割和机器人建图导航。</p>
+<div class="avail"><i></i>可全职到岗　·　苏州 / 杭州 / 上海</div></div>
+<div class="timeline">
+<div><time>2026.10 — 至今</time><b>先进机器人实验室</b><span>研究助理 · 点云分割与 SLAM</span></div>
+<div><time>2026.06 — 2026.10</time><b>品茗科技</b><span>产品经理 · 无人机AI巡检与数字孪生</span></div>
+<div><time>2023.02 — 2026.06</time><b>建研宏图</b><span>产品经理 · AI 辅助设计与工程协同</span></div>
+<div><time>2021.07 — 2023.02</time><b>重庆市建筑工程设计院 / 中建七局总承包</b><span>产品助理 · 产品基本功与业务理解</span></div>
+</div></div>
+<div id="resume"><span>简历 / PDF</span><a class="textlink" target="_blank" rel="noopener" href="assets/docs/苗成森-产品经理-AI应用.pdf">AI 应用 <svg class="ne"><use href="#arrow"/></svg></a><a class="textlink" target="_blank" rel="noopener" href="assets/docs/苗成森-产品经理-硬件集成.pdf">硬件集成 <svg class="ne"><use href="#arrow"/></svg></a></div>
+</section>
+<section class="frame chapter" id="credentials">
+<div class="label">03　/　CREDENTIALS</div>
+<h2>证书与奖项</h2>
+<div class="professional">
+<a class="award" href="assets/media/pride/工作-npdp.png" data-caption="NPDP · 新产品开发专业人士认证" aria-label="查看NPDP · 新产品开发专业人士认证" title="NPDP · 新产品开发专业人士认证"><span class="paper"><img loading="lazy" decoding="async" src="assets/credentials/thumb-01.jpg" alt="NPDP · 新产品开发专业人士认证"></span><span class="award-name">NPDP<small>新产品开发专业人士认证</small></span><svg class="ne" aria-hidden="true"><use href="#arrow"/></svg></a>
+<a class="award" href="assets/credentials/engineer-public.png" data-caption="人工智能应用工程师 · 高级" aria-label="查看人工智能应用工程师 · 高级" title="人工智能应用工程师 · 高级"><span class="paper"><img loading="lazy" decoding="async" src="assets/credentials/thumb-02.jpg" alt="人工智能应用工程师 · 高级"></span><span class="award-name">人工智能应用工程师<small>高级</small></span><svg class="ne" aria-hidden="true"><use href="#arrow"/></svg></a>
+<a class="award" href="assets/media/pride/工作-机器人夏令营.png" data-caption="机器人夏令营 · Neoscholar 录取函" aria-label="查看机器人夏令营 · Neoscholar 录取函" title="机器人夏令营 · Neoscholar 录取函"><span class="paper"><img loading="lazy" decoding="async" src="assets/credentials/thumb-03.jpg" alt="机器人夏令营 · Neoscholar 录取函"></span><span class="award-name">机器人夏令营<small>Neoscholar 录取函</small></span><svg class="ne" aria-hidden="true"><use href="#arrow"/></svg></a>
+</div>
+<div class="school"><div><h3>校园荣誉 <small>08</small></h3><p>竞赛获奖、创新项目与优秀毕业生</p></div>
+<div class="ribbon">
+<a class="award" href="assets/media/pride/学校-1世界桥梁.png" data-caption="世界大学生桥梁设计大赛 · 优秀奖" aria-label="查看世界大学生桥梁设计大赛 · 优秀奖" title="世界大学生桥梁设计大赛 · 优秀奖"><span class="paper"><img loading="lazy" decoding="async" src="assets/credentials/thumb-04.jpg" alt="世界大学生桥梁设计大赛 · 优秀奖"></span></a>
+<a class="award" href="assets/media/pride/学校-2国创.png" data-caption="国家级大学生创新创业训练计划 · 优秀结项" aria-label="查看国家级大学生创新创业训练计划 · 优秀结项" title="国家级大学生创新创业训练计划 · 优秀结项"><span class="paper"><img loading="lazy" decoding="async" src="assets/credentials/thumb-05.jpg" alt="国家级大学生创新创业训练计划 · 优秀结项"></span></a>
+<a class="award" href="assets/media/pride/学校-3区互联网+.png" data-caption="“互联网+”大学生创新创业大赛 · 西藏自治区银奖" aria-label="查看“互联网+”大学生创新创业大赛 · 西藏自治区银奖" title="“互联网+”大学生创新创业大赛 · 西藏自治区银奖"><span class="paper"><img loading="lazy" decoding="async" src="assets/credentials/thumb-06.jpg" alt="“互联网+”大学生创新创业大赛 · 西藏自治区银奖"></span></a>
+<a class="award" href="assets/media/pride/学校-4校优秀毕业生.png" data-caption="西藏大学 · 优秀毕业生" aria-label="查看西藏大学 · 优秀毕业生" title="西藏大学 · 优秀毕业生"><span class="paper"><img loading="lazy" decoding="async" src="assets/credentials/thumb-07.jpg" alt="西藏大学 · 优秀毕业生"></span></a>
+<a class="award" href="assets/media/pride/学校-5院级优秀毕业生.png" data-caption="西藏大学工学院 · 优秀毕业生" aria-label="查看西藏大学工学院 · 优秀毕业生" title="西藏大学工学院 · 优秀毕业生"><span class="paper"><img loading="lazy" decoding="async" src="assets/credentials/thumb-08.jpg" alt="西藏大学工学院 · 优秀毕业生"></span></a>
+<a class="award" href="assets/media/pride/学校-6区成才杯.png" data-caption="“成才杯”大学生创业计划竞赛 · 优秀奖" aria-label="查看“成才杯”大学生创业计划竞赛 · 优秀奖" title="“成才杯”大学生创业计划竞赛 · 优秀奖"><span class="paper"><img loading="lazy" decoding="async" src="assets/credentials/thumb-09.jpg" alt="“成才杯”大学生创业计划竞赛 · 优秀奖"></span></a>
+<a class="award" href="assets/media/pride/学校-7校大创.png" data-caption="校级大学生创新创业训练计划 · 优秀结项" aria-label="查看校级大学生创新创业训练计划 · 优秀结项" title="校级大学生创新创业训练计划 · 优秀结项"><span class="paper"><img loading="lazy" decoding="async" src="assets/credentials/thumb-10.jpg" alt="校级大学生创新创业训练计划 · 优秀结项"></span></a>
+<a class="award" href="assets/media/pride/学校-8校三创.png" data-caption="大学生电子商务“三创”挑战赛 · 校赛二等奖" aria-label="查看大学生电子商务“三创”挑战赛 · 校赛二等奖" title="大学生电子商务“三创”挑战赛 · 校赛二等奖"><span class="paper"><img loading="lazy" decoding="async" src="assets/credentials/thumb-11.jpg" alt="大学生电子商务“三创”挑战赛 · 校赛二等奖"></span></a>
+</div></div>
+</section>
+<dialog id="viewer" aria-labelledby="award-title">
+<div class="viewer-head"><b id="award-title"></b><button type="button" aria-label="关闭预览" data-action="close">×</button></div>
+<div class="viewport"><img alt=""></div>
+<div class="viewer-foot">
+<button type="button" data-action="prev" aria-label="上一张"><svg class="left"><use href="#arrow"/></svg></button>
+<output aria-live="polite"></output>
+<button type="button" data-action="next" aria-label="下一张"><svg><use href="#arrow"/></svg></button>
+<button type="button" data-action="zoom" aria-pressed="false">放大</button>
+</div>
+</dialog>
 </main>
-<footer class="foot">
-  <div class="wrap">
-    <div class="fgrid">
-      <div class="fcol"><span class="over">Main</span>
-        <a href="index.html">作品</a>
-        <a href="ai.html">AI 应用</a>
-        <a href="robotics.html">机器人 · 硬件</a></div>
-      <div class="fcol"><span class="over">Contact</span>
-        <a href="mailto:MCS982722766@163.com">MCS982722766@163.com ↗</a>
-        <a href="assets/docs/苗成森-产品经理-AI应用.pdf" target="_blank" rel="noopener">简历 · AI 应用 ↗</a>
-        <a href="assets/docs/苗成森-产品经理-硬件集成.pdf" target="_blank" rel="noopener">简历 · 硬件集成 ↗</a></div>
-      <div class="fcol"><span class="over">Base</span>
-        <p>苏州 · 杭州 · 上海<br>可全职到岗 · 周内到岗</p></div>
-    </div>
-    <div class="fbottom">
-      <span>© 2026 苗成森 · 产品作品集</span>
-      <span>图片为项目截图、文档附图或据需求重绘的示意，涉及客户的信息仅用于说明工作方法，不代表对外发布。数据口径见各案例标注。</span>
-    </div>
-  </div>
-</footer>
-<script src="assets/js/site.js?v=4" defer></script>
-<script src="3d%20context/three.min.js" defer></script>
-<script src="3d%20context/terrain.js?v=4" defer></script>
-<script src="3d%20context/architecture.js?v=4" defer></script>
-<script src="3d%20context/hero.js?v=4" defer></script>
+<footer class="frame chapter" id="contact"><div class="label">04　/　CONTACT</div>
+<h2>联系我</h2><a class="mail" href="mailto:MCS982722766@163.com">MCS982722766@163.com <svg class="ne"><use href="#arrow"/></svg></a>
+<a class="mail phone" href="tel:15544796923" aria-label="拨打电话 15544796923">15544796923 <svg class="ne" aria-hidden="true"><use href="#arrow"/></svg></a>
+<div class="end"><span>© 2026　苗成森</span><a href="#top">返回顶部 ↑</a></div></footer>
 </body></html>

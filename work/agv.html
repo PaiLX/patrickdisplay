@@ -1,0 +1,52 @@
+<!doctype html><html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Go2 与 AGV 建图导航 · 苗成森</title><meta name="description" content="在宇树 Go2 和 AGV 小车上完成了 SLAM 建图。给定目标点，两台设备都能在已有地图上定位并自主导航。">
+<link rel="stylesheet" href="../assets/css/folio.css"><link rel="stylesheet" href="../assets/css/story.css">
+<script defer src="../assets/js/story.js"></script><link rel="stylesheet" href="../assets/css/robot-projects.css">
+</head><body>
+<svg aria-hidden="true" style="position:absolute;width:0;height:0"><defs>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+<symbol id="mark" viewBox="0 0 44 32"><path fill="currentColor" stroke="none" d="M0 30 12 2h6L6 30Zm11 0L23 2h6L17 30Zm11 0L34 2h6l4 28h-7l-2-15-7 15Z"/></symbol>
+</defs></svg>
+<header><div class="frame bar">
+<a class="brand" href="../index.html#top"><svg><use href="#mark"/></svg>苗成森</a>
+<nav id="menu"><a href="../index.html#work">精选作品</a><a href="../index.html#about">关于我</a><a href="../index.html#resume">简历</a></nav>
+<a class="talk" href="../index.html#contact">联系我 <svg class="ne"><use href="#arrow"/></svg></a>
+<button id="toggle" aria-controls="menu" aria-expanded="false" aria-label="切换导航"><i></i><i></i></button>
+</div></header>
+<main class="frame detail">
+<a class="back" href="../index.html#work">← 全部作品</a>
+<div class="byline"><span>先进机器人实验室　/　研究助理</span><time>2026.10 — 至今</time></div>
+<h1>Go2 与 AGV 建图导航</h1>
+<p class="lead">在宇树 Go2 和 AGV 小车上完成了 SLAM 建图。给定目标点，两台设备都能在已有地图上定位并自主导航。</p>
+<div role="navigation" class="milestones" aria-label="项目成果">
+<a href="#platforms"><small>平台开发</small><strong>两套平台分别调试</strong></a>
+<a href="#navigation"><small>小场景验证</small><strong>两台设备均实现有图导航</strong></a>
+<a href="#mapping"><small>大场景建图</small><strong>生成室外道路点云地图</strong></a>
+</div>
+<div class="gallery overview-map">
+<figure><a href="../assets/img/agv/slam实现3.png" aria-label="放大查看室内彩色点云 · 立柱和墙面"><img loading="eager" src="../assets/img/agv/slam实现3.png" alt="室内彩色点云 · 立柱和墙面"></a><figcaption>室内彩色点云 · 立柱和墙面</figcaption></figure>
+</div>
+<section class="story" id="platforms"><h2>分别调试两套设备</h2><p>我先比较建图和定位算法，再逐个调试传感器与移动平台。设备分别能工作之后，我把它们连起来测试。遇到异常时，我会先单独检查设备输出，再复现问题，判断是设备输出有误，还是算法估计的位置有偏差。</p></section>
+<div class="gallery devices">
+<figure><a href="../assets/img/agv/有图导航go2-xt16.jpg" aria-label="放大查看Go2 正视 · 激光雷达安装位置"><img loading="lazy" src="../assets/img/agv/有图导航go2-xt16.jpg" alt="Go2 正视 · 激光雷达安装位置"></a><figcaption>Go2 正视 · 激光雷达安装位置</figcaption></figure>
+<figure><a href="../assets/img/agv/slam建图小车.jpg" aria-label="放大查看AGV 小车 · 传感器支架与底盘"><img loading="lazy" src="../assets/img/agv/slam建图小车.jpg" alt="AGV 小车 · 传感器支架与底盘"></a><figcaption>AGV 小车 · 传感器支架与底盘</figcaption></figure>
+</div>
+<section class="story" id="navigation"><h2>在已有地图上走到目标点</h2><p>我先在室内建了一张小范围地图，从俯视图上检查房间和通道是否连通。给定目标点后，Go2 和 AGV 都能先在地图上定位，再前往目标位置。</p></section>
+<div class="gallery ">
+<figure><a href="../assets/img/agv/slam建图1.png" aria-label="放大查看室内地图 · 房间与通道"><img loading="lazy" src="../assets/img/agv/slam建图1.png" alt="室内地图 · 房间与通道"></a><figcaption>室内地图 · 房间与通道</figcaption></figure>
+<figure><a href="../assets/img/agv/slam建图2.png" aria-label="放大查看室内地图 · 另一视角"><img loading="lazy" src="../assets/img/agv/slam建图2.png" alt="室内地图 · 另一视角"></a><figcaption>室内地图 · 另一视角</figcaption></figure>
+</div>
+<section class="story" id="mapping"><h2>把建图范围扩展到室外</h2><p>小场景导航跑通后，我把建图范围扩展到室外道路。全景图能看出道路的走向，局部点云保留了路沿和建筑立面的轮廓。</p></section>
+<div class="gallery road">
+<figure><a href="../assets/img/agv/slam实现.png" aria-label="放大查看室外建图 · 道路与两侧建筑"><img loading="lazy" src="../assets/img/agv/slam实现.png" alt="室外建图 · 道路与两侧建筑"></a><figcaption>室外建图 · 道路与两侧建筑</figcaption></figure>
+<figure><a href="../assets/img/agv/slam实现1.png" aria-label="放大查看室外建图 · 路旁立面与道路边界"><img loading="lazy" src="../assets/img/agv/slam实现1.png" alt="室外建图 · 路旁立面与道路边界"></a><figcaption>室外建图 · 路旁立面与道路边界</figcaption></figure>
+</div>
+<section class="story"><h2>Go2 行走时的测绘偏差</h2><p>Go2 迈步时，机身会带着传感器一起起伏。机器人已经能按地图导航，但采集到的点云仍有抖动，影响测绘精度。目前我在排查步态振动对点云的影响，重点看同一根立柱、同一段墙面在多次扫描后能否对齐。</p></section>
+<div class="gallery overview-map">
+<figure><a href="../assets/img/agv/slam实现2.png" aria-label="放大查看室内点云 · 地面与立柱"><img loading="lazy" src="../assets/img/agv/slam实现2.png" alt="室内点云 · 地面与立柱"></a><figcaption>室内点云 · 地面与立柱</figcaption></figure>
+</div>
+<div class="turn"><a href="../index.html#work">全部作品</a><a href="yuexiu.html">下一篇　越秀 · 悦智造信息管理平台 →</a></div>
+</main>
+<dialog aria-label="项目图片"><button type="button" aria-label="关闭预览">×</button><img alt=""><div><button aria-label="上一张">←</button><span aria-live="polite"></span><button aria-label="下一张">→</button></div></dialog>
+</body></html>

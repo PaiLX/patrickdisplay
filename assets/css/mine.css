@@ -51,3 +51,13 @@
 }
 
 @media(max-width:620px){.case-h br{display:initial}.case-h span{display:block}.case-h{text-wrap:wrap}}
+
+.peer{display:block;width:fit-content;margin-top:24px;font-size:15px;color:#b3cfc9;text-decoration:underline;text-underline-offset:5px}
+.mine-table .budget{margin:14px 0 6px;color:#b3cfc9;font-size:16px}
+.mine-table small,.basis p,.routes p{color:var(--fg-60);font-weight:400;line-height:1.8}
+.basis{margin-top:18px;font-size:15px;max-width:60em}
+.basis summary{cursor:pointer;color:#b3cfc9}
+.basis p{margin-top:12px}
+.routes h3{font-size:20px;color:var(--fg);letter-spacing:0;text-transform:none}
+.routes{margin-top:36px}
+@media(max-width:860px){.mine-table .budget{margin-top:6px}.mine-table small{font-size:14px}}

@@ -1,146 +1,39 @@
 <!doctype html><html lang="zh-CN"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>A-05 数字孪生基座 · 苗成森作品集</title>
-<meta name="description" content="一套三维场景工作流程，怎么能被大多数项目同时使用而不相互干扰？">
-<meta property="og:title" content="A-05 数字孪生基座 · 苗成森作品集">
-<meta property="og:description" content="一套三维场景工作流程，怎么能被大多数项目同时使用而不相互干扰？">
-<meta property="og:type" content="article">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23101010'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%23F2F2F2'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="../assets/css/site.css">
-</head><body>
-<div class="curtain"><span>苗成森 — 产品作品集</span><i></i></div>
-<header class="top">
-  <a class="brand" href="../index.html"><b>苗成森</b><small>产品经理</small></a>
-  <nav class="pill" data-pill>
-    <span class="pill-ind"></span>
-    <a href="../index.html">作品</a>
-    <a href="../ai.html">AI 应用</a>
-    <a href="../robotics.html">机器人 · 硬件</a>
-  </nav>
-  <div class="top-r">
-    <a href="../assets/docs/苗成森-产品经理-硬件集成.pdf" target="_blank" rel="noopener">简历 PDF <i>↗</i></a>
-    <a href="mailto:MCS982722766@163.com">邮箱 <i>↗</i></a>
-  </div>
-</header>
-<main>
-<article class="case">
-  <div class="wrap">
-    <a class="back" href="../index.html#work"><i>←</i> 全部作品</a>
-    <h1 class="case-h">一套三维场景工作流程，<br>怎么能被大多数项目同时使用而不相互干扰？</h1>
-    <p class="case-year">品茗科技 / 数字孪生平台 <span>2026.06 — 2026.10</span></p>
-  </div>
-  <div class="wrap banner"><div class="reel lead" role="region" aria-roledescription="轮播" aria-label="项目概览">
-<div class="slide"><button class="shot" type="button" aria-label="放大查看 · 孪生场景｜在三维地形上叠加业务图层"><img src="../assets/img/twin/twin-01.webp" alt="孪生场景｜在三维地形上叠加业务图层" width="1600" height="794" fetchpriority="high" decoding="async"></button><span class="legend">孪生场景｜在三维地形上叠加业务图层</span></div>
-<div class="slide"><button class="shot" type="button" aria-label="放大查看 · 场景配置｜选择环境效果"><img src="../assets/media/twin/服务变场景：只认已发布.png" alt="场景配置｜选择环境效果" width="1319" height="744" loading="lazy" decoding="async"></button><span class="legend">场景配置｜选择环境效果</span></div>
-<div class="slide"><button class="shot" type="button" aria-label="放大查看 · 地图工具｜从场景中调出分析工具"><img src="../assets/media/twin/服务变场景：只认已发布2.png" alt="地图工具｜从场景中调出分析工具" width="1320" height="740" loading="lazy" decoding="async"></button><span class="legend">地图工具｜从场景中调出分析工具</span></div>
-</div></div>
-
-  <section class="sec"><div class="wrap">
-    <div class="ov-grid">
-      <div class="ov"><span class="over">My Role</span><p><b>产品经理 · 平台规划</b></p></div>
-      <div class="ov"><span class="over">Timeline &amp; Status</span><p>2026.06 — 2026.10<br><b>按月迭代</b></p></div>
-      <div class="ov"><span class="over">Project</span><p>品茗灵境 · 数字孪生基座<br>05 / 05</p></div>
-      <div class="ov"><span class="over">Overview</span><p>复用做不成，通常不是缺三维引擎，是「数据—服务—场景」三层没有各自的发布边界。没有边界，便无法快速复用到其他项目下。</p></div>
-    </div>
-  </div></section>
-
-  <section class="sec"><div class="wrap">
-    <div class="sec-mark"><i></i></div>
-    <div class="sec-head"><span class="over">01 · Logic</span><h2>复用失败，往往是因为没有发布边界。</h2></div>
-    <div class="split"><div class="l"><div class="body"><p>无人机航测、UWB 定位、智能碾压，每个项目都要三维场景和设备接入。过去是逐个定制，交付周期长、成本高，改一处影响一片。</p><p>解法不是把引擎做得更强，而是把「数据怎么变成服务、服务怎么被场景引用、场景什么时候算发布」这三件事定死。</p></div></div>
-      <div class="r"><p class="pull">先定<b>底座</b>，再谈<b>复用</b>。</p></div></div>
-  </div></section>
-
-  <section class="sec" id="steps"><div class="wrap">
-  <div class="sec-mark"><i></i></div>
-  <div class="sec-head"><span class="over">02 · Process</span>
-    <h2>我具体做了哪几步。</h2></div>
-  <div class="reel process" role="region" aria-roledescription="轮播" aria-label="项目步骤">
-<div class="slide"><div class="step" data-step="0">
-  <div class="sn">STEP 01</div>
-  <h3>四类源数据，一个入口</h3>
-  <p>栅格、矢量、三维模型、点云统一上传入口，各自格式白名单；转换状态可见，不能删正在转换的文件。</p>
-  <div class="out">产出：源数据与格式规范</div></div><button class="shot" type="button" aria-label="放大查看 · 源数据管理｜统一上传并查看转换状态"><img src="../assets/media/twin/四类源数据，一个入口.png" alt="源数据管理｜统一上传并查看转换状态" width="1637" height="821" loading="lazy" decoding="async"></button><span class="legend">源数据管理｜统一上传并查看转换状态</span></div>
-<div class="slide"><div class="step" data-step="1">
-  <div class="sn">STEP 02</div>
-  <h3>数据变服务：DWG 先配准</h3>
-  <p>格式转换后发布为服务。DWG/DXF 必须先地理配准：图纸与底图上各点 3 个控制点，系统算残差、选 EPSG，没配准不许发布。</p>
-  <div class="out">产出：地理配准与发布规则</div></div><button class="shot" type="button" aria-label="放大查看 · 服务管理｜核对 DWG 的空间参考、引用场景和启用状态"><img src="../assets/media/twin/数据变服务：DWG 先配准.png" alt="服务管理｜核对 DWG 的空间参考、引用场景和启用状态" width="1630" height="704" loading="lazy" decoding="async"></button><span class="legend">服务管理｜核对 DWG 的空间参考、引用场景和启用状态</span></div>
-<div class="slide"><div class="step" data-step="2">
-  <div class="sn">STEP 03</div>
-  <h3>服务变场景：只认已发布</h3>
-  <p>场景里只能引用「已发布」的服务，布置成图层（坐标、精度、透明度），再叠底图、标绘、视角与权限。</p>
-  <div class="out">产出：场景配置模型</div></div><button class="shot" type="button" aria-label="放大查看 · 场景配置｜设置环境效果与图层属性"><img src="../assets/media/twin/服务变场景：只认已发布.png" alt="场景配置｜设置环境效果与图层属性" width="1319" height="744" loading="lazy" decoding="async"></button><span class="legend">场景配置｜设置环境效果与图层属性</span></div>
-<div class="slide"><div class="step" data-step="2">
-  <div class="sn">STEP 03</div>
-  <h3>服务变场景：只认已发布</h3>
-  <p>场景里只能引用「已发布」的服务，布置成图层（坐标、精度、透明度），再叠底图、标绘、视角与权限。</p>
-  <div class="out">产出：场景配置模型</div></div><button class="shot" type="button" aria-label="放大查看 · 图层管理｜查看已添加的服务"><img src="../assets/media/twin/服务变场景：只认已发布1.png" alt="图层管理｜查看已添加的服务" width="1321" height="744" loading="lazy" decoding="async"></button><span class="legend">图层管理｜查看已添加的服务</span></div>
-<div class="slide"><div class="step" data-step="2">
-  <div class="sn">STEP 03</div>
-  <h3>服务变场景：只认已发布</h3>
-  <p>场景里只能引用「已发布」的服务，布置成图层（坐标、精度、透明度），再叠底图、标绘、视角与权限。</p>
-  <div class="out">产出：场景配置模型</div></div><button class="shot" type="button" aria-label="放大查看 · 场景工具｜在三维视图中调出工具栏"><img src="../assets/media/twin/服务变场景：只认已发布2.png" alt="场景工具｜在三维视图中调出工具栏" width="1320" height="740" loading="lazy" decoding="async"></button><span class="legend">场景工具｜在三维视图中调出工具栏</span></div>
-<div class="slide"><div class="step" data-step="3">
-  <div class="sn">STEP 04</div>
-  <h3>场景管理兜底：改不动才是保护</h3>
-  <p>草稿 → 已发布 → 已停用。已发布不能再配置或删除；被场景引用的服务不能停用。后续计划支持链接和二维码分享，供第三方查看。</p>
-  <div class="out">产出：场景状态与引用约束</div></div><button class="shot" type="button" aria-label="放大查看 · 场景管理｜从项目列表查看场景"><img src="../assets/img/twin/twin-03.webp" alt="场景管理｜从项目列表查看场景" width="1600" height="794" loading="lazy" decoding="async"></button><span class="legend">场景管理｜从项目列表查看场景</span></div>
-<div class="slide"><div class="step" data-step="3">
-  <div class="sn">STEP 04</div>
-  <h3>场景管理兜底：改不动才是保护</h3>
-  <p>草稿 → 已发布 → 已停用。已发布不能再配置或删除；被场景引用的服务不能停用。后续计划支持链接和二维码分享，供第三方查看。</p>
-  <div class="out">产出：场景状态与引用约束</div></div><button class="shot" type="button" aria-label="放大查看 · 预览｜核对图层显示与初始视角"><img src="../assets/img/twin/twin-04.webp" alt="预览｜核对图层显示与初始视角" width="1321" height="744" loading="lazy" decoding="async"></button><span class="legend">预览｜核对图层显示与初始视角</span></div>
+<title>数字孪生基座平台 · 苗成森</title><meta name="description" content="无人机航测、UWB 定位和智能碾压都要搭三维场景、接设备数据。以前各个项目分头开发，相同的工作要做很多遍。">
+<link rel="stylesheet" href="../assets/css/folio.css"><link rel="stylesheet" href="../assets/css/story.css">
+<script defer src="../assets/js/story.js"></script></head><body>
+<svg aria-hidden="true" style="position:absolute;width:0;height:0"><defs>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+<symbol id="mark" viewBox="0 0 44 32"><path fill="currentColor" stroke="none" d="M0 30 12 2h6L6 30Zm11 0L23 2h6L17 30Zm11 0L34 2h6l4 28h-7l-2-15-7 15Z"/></symbol>
+</defs></svg>
+<header><div class="frame bar">
+<a class="brand" href="../index.html#top"><svg><use href="#mark"/></svg>苗成森</a>
+<nav id="menu"><a href="../index.html#work">精选作品</a><a href="../index.html#about">关于我</a><a href="../index.html#resume">简历</a></nav>
+<a class="talk" href="../index.html#contact">联系我 <svg class="ne"><use href="#arrow"/></svg></a>
+<button id="toggle" aria-controls="menu" aria-expanded="false" aria-label="切换导航"><i></i><i></i></button>
+</div></header>
+<main class="frame detail">
+<a class="back" href="../index.html#work">← 全部作品</a>
+<div class="byline"><span>品茗科技　/　产品经理</span><time>2026.06 — 2026.10</time></div>
+<h1>数字孪生基座平台</h1><p class="lead">无人机航测、UWB 定位和智能碾压都要搭三维场景、接设备数据。以前各个项目分头开发，相同的工作要做很多遍。</p>
+<section class="story"><h2>先梳理现有产品及需求</h2><p>我逐一梳理现有项目及现有产品对数字孪生的需求，并将内容结构化输出排序，制定每月、每季度的产品迭代节奏。</p></section>
+<div class="gallery">
+<figure><a href="../assets/img/twin/twin-01.webp" aria-label="放大查看三维场景 · 1 / 2"><img loading="eager" src="../assets/img/twin/twin-01.webp" alt="三维场景"></a><figcaption>三维场景 · 1 / 2</figcaption></figure>
+<figure><a href="../assets/img/twin/twin-03.webp" aria-label="放大查看项目场景管理 · 2 / 2"><img loading="lazy" src="../assets/img/twin/twin-03.webp" alt="项目场景管理"></a><figcaption>项目场景管理 · 2 / 2</figcaption></figure>
 </div>
-</div></section>
-  
-
-  <section class="sec" id="result"><div class="wrap">
-    <div class="sec-mark"><i></i></div>
-    <div class="sec-head"><span class="over">03 · Outcome</span><h2>交出去的东西。</h2></div>
-    <div style="margin-top:64px"><div class="stats"><div class="stat"><small>源数据</small><b>4 类</b><span>栅格 / 矢量 / 三维 / 点云</span></div><div class="stat"><small>状态</small><b>3 态</b><span>草稿 / 已发布 / 已停用</span></div><div class="stat"><small>配准</small><b>3 点</b><span>残差校验后放行</span></div><div class="stat"><small>复用</small><b>1 套</b><span>无人机 / UWB / 智能碾压</span></div></div><p class="statnote">分享、额度、异常降级等能力在需求文档中标注为后续迭代，不按已上线表述。</p></div>
-    <div class="video-block"><h3>数字孪生平台能力演示</h3><p>以挖填方分析为例，查看如何在三维场景里选取范围、调用工具和读取分析结果。</p>
- <figure><video controls playsinline preload="none" aria-label="数字孪生平台能力演示" poster="../assets/media/twin/平台能力展示.webp" src="../assets/media/twin/平台能力展示.mp4"><a href="../assets/media/twin/平台能力展示.mp4">查看录屏</a></video></figure></div>
-</div></section>
-
-  <section class="sec"><div class="wrap"><div class="sec-mark"><i></i></div><div class="sec-head"><span class="over">04 · Boundary</span><h2>谁做了什么，什么还没验证。</h2></div><div class="edgegrid" style="margin-top:64px"><div><h3>我负责</h3><ul><li>规划平台能力边界与复用规范</li><li>定义源数据—服务—场景的发布规则</li><li>输出 PRD、原型与接入规范</li><li>制定基础搭建-功能融合-专项深度挖掘的迭代策略</li></ul></div><div><h3>协作方</h3><ul><li>三维引擎团队负责渲染与性能</li><li>平台团队负责服务与权限</li><li>项目团队负责场景搭建</li></ul></div><div><h3>未验证</h3><ul><li>部分能力为后续迭代（分享额度、异常降级）</li><li>多项目复用效果以实际接入为准</li></ul></div></div></div></section>
-  <section class="sec next"><div class="wrap">
-  <span class="over">Next Project</span>
-  <article class="pcard">
-  <span class="glare"></span>
-  <a class="pc-top" href="../work/gold.html" data-cursor="查看案例">
-    <div class="pc-title"><b>中国黄金 · AI 智能设计平台</b>
-      <svg class="arrow" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M8 24 L24 8 M11 8 H24 V21"/></svg></div>
-    <p class="pc-desc"><span>中国黄金设计院 / AI 生图模块</span> — 一条资料齐全的水平衡图，机器能实现到什么程度？</p>
-    <div class="pc-meta"><em>2025—26</em><em>首版上线</em><em>生图规则、插件交互、验收放行</em></div>
-  </a>
-<div class="reel preview" role="region" aria-roledescription="轮播" aria-label="中国黄金 · AI 智能设计平台">
-<div class="slide"><a href="../work/gold.html" class="shot" aria-label="查看案例 · 中国黄金 · AI 智能设计平台"><img src="../assets/media/gold/规则变图纸-水平衡图.png" alt="水平衡图｜按项目水量和流向保留适用分支" width="1920" height="950" loading="lazy" decoding="async"></a><span class="legend">水平衡图｜按项目水量和流向保留适用分支</span></div>
-<div class="slide"><a href="../work/gold.html" class="shot" aria-label="查看案例 · 中国黄金 · AI 智能设计平台"><img src="../assets/img/gold/gold-10.webp" alt="白底图纸｜核对水量标注与图例" width="1592" height="999" loading="lazy" decoding="async"></a><span class="legend">白底图纸｜核对水量标注与图例</span></div>
-<div class="slide"><a href="../work/gold.html" class="shot" aria-label="查看案例 · 中国黄金 · AI 智能设计平台"><img src="../assets/media/gold/输入变命令：能力挂进 CAD 菜单.png" alt="CAD 插件｜从专业菜单调用绘图命令" width="1920" height="911" loading="lazy" decoding="async"></a><span class="legend">CAD 插件｜从专业菜单调用绘图命令</span></div>
-</div></article>
-</div></section>
-</article>
+<section class="story"><h2>把共用功能做成组件</h2><p>我把平台分成场景配置、数据接入和功能组件三部分，整理了产品原型和接入规范。研发和三维引擎团队按统一的接口开发，项目组可以选用已有组件。</p></section>
+<div class="gallery">
+<figure><a href="../assets/media/twin/服务变场景：只认已发布.png" aria-label="放大查看场景配置 · 1 / 3"><img loading="lazy" src="../assets/media/twin/服务变场景：只认已发布.png" alt="场景配置"></a><figcaption>场景配置 · 1 / 3</figcaption></figure>
+<figure><a href="../assets/media/twin/四类源数据，一个入口.png" aria-label="放大查看数据接入 · 2 / 3"><img loading="lazy" src="../assets/media/twin/四类源数据，一个入口.png" alt="数据接入"></a><figcaption>数据接入 · 2 / 3</figcaption></figure>
+<figure><a href="../assets/media/twin/服务变场景：只认已发布2.png" aria-label="放大查看场景工具 · 3 / 3"><img loading="lazy" src="../assets/media/twin/服务变场景：只认已发布2.png" alt="场景工具"></a><figcaption>场景工具 · 3 / 3</figcaption></figure>
+</div>
+<section class="story"><h2>每月更新与验收</h2><p>平台按月更新，我负责组织内部业务验收。无人机、UWB 定位和智能碾压项目都能复用这些组件和接口，减少了每次搭场景时的定制工作。</p></section>
+<div class="gallery">
+<figure><a href="../assets/img/twin/twin-04.webp" aria-label="放大查看场景预览"><img loading="lazy" src="../assets/img/twin/twin-04.webp" alt="场景预览"></a><figcaption>场景预览</figcaption></figure>
+</div>
+<video controls playsinline preload="none" aria-label="数字孪生基座平台演示" poster="../assets/media/twin/平台能力展示.webp" src="../assets/media/twin/平台能力展示.mp4"></video>
+<div class="turn"><a href="../index.html#work">全部作品</a><a href="gold.html">下一篇　中国黄金 · AI 辅助设计 →</a></div>
 </main>
-<footer class="foot">
-  <div class="wrap">
-    <div class="fgrid">
-      <div class="fcol"><span class="over">Main</span>
-        <a href="../index.html">作品</a>
-        <a href="../ai.html">AI 应用</a>
-        <a href="../robotics.html">机器人 · 硬件</a></div>
-      <div class="fcol"><span class="over">Contact</span>
-        <a href="mailto:MCS982722766@163.com">MCS982722766@163.com ↗</a>
-        <a href="../assets/docs/苗成森-产品经理-AI应用.pdf" target="_blank" rel="noopener">简历 · AI 应用 ↗</a>
-        <a href="../assets/docs/苗成森-产品经理-硬件集成.pdf" target="_blank" rel="noopener">简历 · 硬件集成 ↗</a></div>
-      <div class="fcol"><span class="over">Base</span>
-        <p>苏州 · 杭州 · 上海<br>可全职到岗 · 周内到岗</p></div>
-    </div>
-    <div class="fbottom">
-      <span>© 2026 苗成森 · 产品作品集</span>
-      <span>图片为项目截图、文档附图或据需求重绘的示意，涉及客户的信息仅用于说明工作方法，不代表对外发布。数据口径见各案例标注。</span>
-    </div>
-  </div>
-</footer>
-<script src="../assets/js/site.js?v=4" defer></script>
+<dialog aria-label="项目图片"><button type="button" aria-label="关闭预览">×</button><img alt=""><div><button aria-label="上一张">←</button><span aria-live="polite"></span><button aria-label="下一张">→</button></div></dialog>
 </body></html>

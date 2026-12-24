@@ -129,9 +129,9 @@
 
   /* Native scroll keeps wheel, touch, trackpad, and history behavior intact. */
   var curtain = doc.querySelector('.curtain');
-  var projectNames = ['gold.html', 'uav.html', 'mine.html', 'yuexiu.html', 'twin.html'];
+  var projectNames = ['gold.html', 'uav.html', 'mine.html', 'agv.html', 'yuexiu.html', 'twin.html'];
   var sourceParam = new URLSearchParams(window.location.search).get('from');
-  var allowedSources = ['index.html', 'ai.html', 'robotics.html', '3d context/index.html'];
+  var allowedSources = ['preview.html', 'index.html', 'ai.html', 'robotics.html', '3d context/index.html'];
   var sourceUrl = allowedSources.indexOf(sourceParam) !== -1 ? sourceParam : '';
   var here = window.location.pathname.split('/').pop();
   var sourcePage = window.location.pathname.indexOf('/3d%20context/') !== -1 || window.location.pathname.indexOf('/3d context/') !== -1 ? '3d context/index.html' : here;
@@ -147,7 +147,7 @@
     var a = e.target.closest && e.target.closest('a[href]');
     if (!a || e.altKey || a.target === '_blank' || e.metaKey || e.ctrlKey || e.shiftKey) return;
     var href = a.getAttribute('href');
-    if (a.matches('[href*="work/"]')) {
+    if (a.matches('[href*="work/"], .peer')) {
       try {
         var linkUrl = new URL(a.href, window.location.href);
         var destination = linkUrl.pathname.split('/').pop();
